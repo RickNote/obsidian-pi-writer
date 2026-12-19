@@ -1,0 +1,222 @@
+.workspace-leaf-content .view-content.pw-panel {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 8px 12px calc(var(--pw-bottom, 0px) + 10px);
+  min-height: 0; overflow: hidden;
+  font-size: var(--font-ui-small); color: var(--text-normal);
+  --pw-subtle: color-mix(in srgb, var(--interactive-accent) 8%, var(--background-primary));
+  --pw-caption: var(--font-ui-smaller);
+}
+.pw-panel .pw-row, .pw-file, .pw-review-bar, .pw-quote, .pw-meta, .pw-result, .pw-picker {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+}
+.pw-panel button.clickable-icon, .pw-panel .pw-slash, .pw-card button {
+  height: auto; padding: 5px; color: var(--text-muted); background: transparent;
+  border: 0; box-shadow: none; cursor: pointer;
+}
+.pw-panel button.clickable-icon:hover, .pw-panel .pw-slash:hover,
+.pw-card button:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+.pw-panel .pw-head { padding: 0 0 9px; border-bottom: 1px solid var(--background-modifier-border); }
+.pw-panel .pw-head select {
+  flex: 1; min-width: 0; text-overflow: ellipsis; box-shadow: none; border: none;
+  background-color: transparent; padding-inline: 4px 22px; font-weight: var(--font-semibold);
+  appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position: right 12px center, right 8px center; background-repeat: no-repeat; background-size: 4px 4px;
+  font-size: var(--font-ui-medium); color: var(--text-normal); cursor: pointer;
+}
+.pw-panel .pw-head select:hover { background-color: var(--background-modifier-hover); }
+.pw-file { margin: 4px 4px 0; color: var(--text-muted); font-size: var(--pw-caption); }
+.pw-file svg, .pw-meta svg, .pw-picker svg { width: 14px; height: 14px; vertical-align: middle; }
+.pw-note, .pw-picker > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pw-review-bar {
+  flex: none; flex-wrap: wrap; justify-content: space-between; padding: 6px 8px;
+  font-size: var(--pw-caption); overflow-wrap: anywhere; background: var(--pw-subtle);
+  border: 1px solid var(--background-modifier-border); border-radius: 9px;
+}
+.pw-result-actions { display: inline-flex; flex-wrap: wrap; min-width: 0; max-width: 100%; gap: 4px; }
+.pw-panel .pw-result-actions button {
+  height: auto; padding: 4px 6px; font-size: inherit; white-space: nowrap;
+  cursor: pointer; box-shadow: none; border: 1px solid var(--background-modifier-border);
+}
+.pw-panel .pw-result-actions .pw-btn-primary {
+  border-color: transparent; background: var(--interactive-accent); color: var(--text-on-accent); font-weight: var(--font-medium);
+}
+.pw-panel .pw-result-actions .pw-btn-primary:hover { background: var(--interactive-accent-hover); }
+.pw-review-bar:empty, .pw-result[hidden], .pw-quote:empty, .pw-menu[hidden], .pw-menu .pw-search[hidden], .pw-panel .pw-locate[hidden] { display: none; }
+
+/* Keep the transcript independently scrollable, including in a short split pane. */
+.pw-messages {
+  flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain;
+  overflow-wrap: anywhere; padding: 2px 4px 4px 1px; scrollbar-width: thin;
+}
+.pw-message, .pw-intro { line-height: 1.6; font-size: var(--font-ui-medium); user-select: text; }
+.pw-intro { margin: 4px 0; padding: 12px; border-radius: 12px; background: var(--pw-subtle); }
+.pw-panel button:disabled { opacity: .45; cursor: default; }
+.pw-intro-model { margin-top: 2px; color: var(--text-accent); font-size: var(--pw-caption); }
+.pw-intro small, .pw-details, .pw-meta, .pw-result, .pw-quote { color: var(--text-muted); font-size: var(--pw-caption); }
+.pw-message[data-role=user] {
+  width: fit-content; max-width: 89%; margin: 18px 0 12px auto; padding: 8px 12px;
+  background: var(--pw-subtle); border-radius: 15px 15px 4px 15px;
+}
+.pw-message:first-child { margin-top: 0; }
+.pw-message[data-role=user] blockquote, .pw-markdown blockquote {
+  margin: 0 0 5px; padding-inline-start: 8px; border-left: 2px solid var(--interactive-accent); color: var(--text-muted);
+}
+.pw-message[data-role=user] blockquote { max-height: 5em; overflow: auto; font-size: var(--pw-caption); }
+.pw-meta { min-height: 22px; margin: 0 0 3px; flex-wrap: wrap; gap: 5px; }
+.pw-meta > span:first-child { color: var(--text-accent); }
+.pw-meta strong { color: var(--text-normal); font-weight: var(--font-semibold); }
+.pw-panel .pw-copy { opacity: 0; padding: 3px; margin-left: auto; }
+.pw-message:is(:hover,:focus-within) .pw-copy { opacity: 1; }
+.pw-details summary { cursor: pointer; color: var(--text-muted); user-select: none; }
+.pw-details[open] { flex-basis: 100%; margin: 4px 0; }
+.pw-details[open] > div { margin-top: 6px; max-height: 13em; overflow: auto; }
+.pw-text, .pw-logs { white-space: pre-wrap; user-select: text; }
+.pw-logs { font-family: var(--font-monospace); }
+.pw-panel .pw-markdown { font: inherit; color: inherit; padding: 0; user-select: text; overflow-x: auto; }
+.pw-markdown > :first-child, .pw-markdown > :first-child > :first-child { margin-top: 0; }
+.pw-markdown > :last-child, .pw-markdown > :last-child > :last-child { margin-bottom: 0; }
+.pw-markdown :is(h1,h2,h3,h4) { font-size: 1.06em; line-height: 1.5; }
+.pw-markdown :is(p,ul,ol,pre,table) { margin-block: .45em; }
+.pw-markdown :is(ul,ol) { padding-inline-start: 1.5em; }
+.pw-markdown :is(pre,.table-wrapper) { max-width: 100%; overflow-x: auto; }
+.pw-result { flex-wrap: wrap; gap: 4px 6px; margin-top: 5px; }
+.pw-result.is-active .pw-result-text { color: var(--text-muted); }
+.pw-result.is-settled { color: var(--text-faint); cursor: default; }
+.pw-panel .pw-result .pw-result-actions button { padding: 2px 4px; }
+.pw-warning, .pw-error {
+  font-size: var(--font-ui-small); margin: 5px 0; padding: 7px 10px; background: var(--background-primary);
+  border-inline-start: 3px solid var(--color-orange); border-radius: var(--radius-s);
+}
+.pw-error { color: var(--text-error); border-color: var(--text-error); }
+
+/* Composer owns its popup; the status bar itself is never restyled. */
+.pw-composer {
+  flex: none; position: relative; padding: 7px; border: 1px solid var(--background-modifier-border-hover);
+  border-radius: 15px; background: var(--background-primary); box-shadow: 0 1px 4px rgb(0 0 0 / 5%);
+}
+.pw-composer:focus-within { border-color: var(--interactive-accent); }
+.pw-panel .pw-composer textarea {
+  display: block; box-sizing: border-box; width: 100%; min-height: 3.6em; max-height: min(11em, 26vh);
+  padding: 4px; margin: 0 0 5px; resize: none; overflow-y: auto; border: none; background: transparent;
+  box-shadow: none; font: inherit; font-size: var(--font-ui-medium); line-height: 1.5;
+}
+.pw-quote { padding: 5px 7px; margin-bottom: 5px; justify-content: space-between; background: var(--pw-subtle); border-radius: 7px; }
+.pw-quote > span { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.pw-panel .pw-slash { width: 26px; height: 26px; font-size: 16px; font-weight: 600; }
+.pw-model { flex: 1; min-width: 0; }
+.pw-panel .pw-model button {
+  display: flex; width: 100%; gap: 6px; padding: 5px 8px; cursor: pointer;
+  box-shadow: none; border: none; justify-content: space-between; background: transparent;
+}
+.pw-panel .pw-model .pw-picker {
+  justify-content: flex-start; gap: 2px; padding: 0 3px; font-size: var(--pw-caption); color: var(--text-muted);
+}
+.pw-panel .pw-model .pw-picker:is(:hover,:focus-visible,[aria-expanded=true]) { color: var(--text-normal); background: var(--background-modifier-hover); }
+.pw-model-popup:not([hidden]) {
+  position: absolute; inset: auto 0 calc(100% + 6px); z-index: 3; display: flex; flex-direction: column;
+  max-height: min(46vh, 360px); overflow: hidden; padding: 5px; background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border); border-radius: 12px; box-shadow: var(--shadow-s);
+}
+.pw-search { display: flex; align-items: center; padding: 3px 8px; border-bottom: 1px solid var(--background-modifier-border); }
+.pw-search svg, .pw-model-popup button svg { width: 15px; height: 15px; color: var(--text-muted); vertical-align: middle; }
+.pw-panel .pw-search input[type=search] {
+  flex: 1; min-width: 0; padding: 4px 8px; font: inherit; background: transparent; box-shadow: none; border: 0;
+}
+.pw-panel .pw-search button { width: 24px; height: 24px; padding: 4px; justify-content: center; }
+.pw-panel .pw-search input:placeholder-shown + button, .pw-search input::-webkit-search-cancel-button { display: none; }
+.pw-model-list { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-block: 4px; }
+.pw-model-list button > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.pw-panel .pw-model-list button[aria-selected=true], .pw-model-list button[aria-selected=true] svg { color: var(--text-accent); }
+.pw-panel .pw-model-popup button:is(.is-highlighted,:hover) { background: var(--background-modifier-hover); }
+.pw-provider, .pw-no-model { padding: 8px; font-size: var(--pw-caption); color: var(--text-muted); overflow-wrap: anywhere; }
+.pw-no-model { text-align: center; padding: 18px 6px; }
+.pw-panel .pw-model .pw-model-refresh { color: var(--text-muted); border-top: 1px solid var(--background-modifier-border); border-radius: 0; flex: none; }
+.pw-panel .pw-submit { flex: none; width: 30px; height: 30px; padding: 0; border-radius: 50%; box-shadow: none; cursor: pointer; }
+.pw-panel .pw-submit:disabled { background: var(--background-modifier-hover); color: var(--text-muted); opacity: 1; cursor: default; }
+.pw-submit svg { width: 17px; height: 17px; }
+.pw-submit[aria-label='停止'] svg { fill: currentColor; width: 13px; height: 13px; }
+.pw-menu:not([hidden]) {
+  display: flex; flex-direction: column; max-height: min(46vh, 340px); overflow: hidden;
+  position: absolute; z-index: 2; inset: auto 0 calc(100% + 6px);
+  background: var(--background-primary); border: 1px solid var(--background-modifier-border);
+  box-shadow: var(--shadow-s); padding: 4px; border-radius: 10px;
+}
+.pw-menu-group { padding: 5px 9px 2px; font-size: var(--pw-caption); color: var(--text-faint); user-select: none; overflow-wrap: anywhere; }
+.pw-menu .pw-search { flex: none; }
+.pw-menu-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.pw-menu-empty { padding: 16px 6px; text-align: center; color: var(--text-muted); font-size: var(--pw-caption); }
+.pw-menu-list button {
+  display: flex; width: 100%; height: auto; min-height: 30px; justify-content: space-between;
+  align-items: baseline; gap: 8px; padding: 4px 9px; box-shadow: none; background: transparent;
+}
+.pw-menu-list button > span { flex: 0 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+.pw-menu-list button:is([aria-selected=true], .is-highlighted, :hover) { background: var(--background-modifier-hover); }
+.pw-menu-list small { flex: 1 1 auto; min-width: 0; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; color: var(--text-muted); }
+
+/* Editor decorations */
+.pw-delete { color: var(--text-error); text-decoration: line-through; background: rgba(var(--color-red-rgb), .09); }
+.pw-highlight { background: rgba(var(--color-yellow-rgb), .23); }
+.pw-card { display: inline-flex; flex-wrap: wrap; vertical-align: middle; align-items: baseline; max-width: 100%; margin: 0 4px; padding: 1px 6px; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); background: var(--background-primary); gap: 5px; }
+.pw-card .pw-insert { color: var(--color-green); white-space: pre-wrap; overflow-wrap: anywhere; }
+.pw-card .pw-detail, .pw-card button { font-size: var(--font-ui-smaller); color: var(--text-muted); }
+.pw-card button { color: var(--text-accent); }
+.pw-aside { border-inline-start: 3px solid var(--color-yellow); }
+
+/* In-place session rename */
+.pw-rename-form { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.pw-panel .pw-rename-form input[type=text] {
+  flex: 1; min-width: 0; padding: 4px 8px; font: inherit; font-size: var(--font-ui-medium); font-weight: var(--font-semibold);
+  background: var(--background-primary); border: 1px solid var(--interactive-accent); border-radius: 6px; box-shadow: none; color: var(--text-normal);
+}
+.pw-rename-count { flex: none; font-size: var(--pw-caption); color: var(--text-muted); }
+.pw-rename-count.is-over { color: var(--text-error); font-weight: var(--font-semibold); }
+.pw-panel .pw-rename-form button.clickable-icon { flex: none; }
+
+/* Thinking level picker */
+.pw-thinking { flex: none; }
+.pw-panel .pw-thinking button {
+  display: flex; width: 100%; gap: 4px; padding: 5px 6px; cursor: pointer;
+  box-shadow: none; border: none; justify-content: flex-start; background: transparent;
+}
+.pw-panel .pw-thinking .pw-picker { align-items: center; gap: 3px; padding: 0 4px; font-size: var(--pw-caption); color: var(--text-muted); }
+.pw-panel .pw-thinking .pw-picker:is(:hover,:focus-visible,[aria-expanded=true]) { color: var(--text-normal); background: var(--background-modifier-hover); }
+.pw-thinking svg { width: 13px; height: 13px; vertical-align: middle; }
+.pw-thinking-popup:not([hidden]) {
+  position: absolute; inset: auto 0 calc(100% + 6px); z-index: 3; display: flex; flex-direction: column;
+  max-height: min(46vh, 320px); overflow: hidden; padding: 5px; background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border); border-radius: 12px; box-shadow: var(--shadow-s);
+}
+.pw-thinking-list { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-block: 4px; }
+.pw-thinking-list button { align-items: center; gap: 6px; padding: 5px 8px; }
+.pw-thinking-list button > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.pw-thinking-list button small { color: var(--text-muted); margin-left: auto; }
+.pw-thinking-list button[aria-selected=true], .pw-thinking-list button[aria-selected=true] svg { color: var(--text-accent); }
+.pw-panel .pw-thinking-popup button:is(.is-highlighted,:hover) { background: var(--background-modifier-hover); }
+
+/* Semantic card tags, long-proposal block layout and locator flash */
+.pw-tag { flex: none; font-size: var(--font-ui-smaller); color: var(--text-muted); padding: 0 4px; border-radius: 4px; background: var(--background-modifier-hover); white-space: nowrap; }
+.pw-revision .pw-tag { color: var(--color-green); }
+.pw-aside .pw-tag { color: var(--color-yellow); }
+.pw-card-block { display: flex; flex-direction: column; align-items: stretch; width: 100%; margin: 6px 0; padding: 7px 9px; border-inline-start: 3px solid var(--color-green); gap: 5px; }
+.pw-card-block .pw-tag { align-self: flex-start; }
+.pw-card-block .pw-insert { max-height: 14em; overflow-y: auto; white-space: pre-wrap; }
+.pw-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.pw-card-actions .pw-detail { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pw-aside.pw-card-block { border-inline-start-color: var(--color-yellow); }
+.pw-card.is-editing { box-sizing: border-box; min-width: 0; }
+.pw-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
+.pw-card-hint { font-size: var(--font-ui-smaller); color: var(--text-muted); white-space: normal; }
+.pw-card .pw-card-input {
+  width: 100%; box-sizing: border-box; min-width: 0; min-height: 2.6em; max-height: 16em;
+  padding: 5px 7px; overflow-y: auto; overscroll-behavior: contain; resize: vertical;
+  font: inherit; line-height: 1.5; color: var(--text-normal); background: var(--background-primary);
+}
+.pw-card .pw-btn-primary { color: var(--text-on-accent); background: var(--interactive-accent); padding: 3px 8px; }
+.pw-card .pw-btn-primary:hover { color: var(--text-on-accent); background: var(--interactive-accent-hover); }
+.pw-card .pw-btn-danger, .pw-card .pw-btn-danger:hover {
+  color: var(--text-normal); border: 1px solid var(--text-error); font-weight: 600;
+  background: rgba(var(--color-red-rgb), .14);
+}
+.pw-card .pw-btn-danger:hover { background: rgba(var(--color-red-rgb), .22); }
+.pw-flash { animation: pw-flash 1.2s ease-out; }
+@keyframes pw-flash { 0% { background-color: rgba(var(--color-yellow-rgb), .55); } 100% { background-color: transparent; } }
